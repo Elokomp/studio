@@ -1,0 +1,218 @@
+export type Project = {
+  slug: string
+  number: string
+  title: string
+  discipline: string
+  tone: string
+  year: string
+  role: string
+  client: string
+  summary: string
+  duration?: string
+  collaborators?: string
+  challenge?: string
+  constraints?: string[]
+  contribution?: string
+  process?: { title: string; description: string }[]
+  designBuild?: string
+  deliverables?: string[]
+  outcome?: string
+  evidence?: string[]
+  reflection?: string
+  gallery?: string[]
+}
+
+export const en = {
+  brand: {
+    name: 'DeCode Studio',
+    monogram: 'DC',
+    homeLabel: 'DeCode Studio — home',
+  },
+  site: {
+    title: 'DeCode Studio',
+    description: 'DeCode Studio — UX, product design, front-end development and creative direction',
+  },
+  navigation: {
+    work: 'Work',
+    services: 'Services',
+    about: 'About',
+    contact: 'Contact',
+    primaryLabel: 'Primary navigation',
+    backToWork: '← Back to work',
+  },
+  home: {
+    heroEyebrow: 'DeCode Studio · UX, UI & front-end development',
+    heroTitleFirst: 'Design in.',
+    heroTitleSecond: 'Code out.',
+    heroDescription: 'I design clearer digital experiences, prototype ideas quickly and build them into working front ends.',
+    viewWork: 'View',
+    viewWorkLabel: 'View selected work',
+    viewProjectLabel: (title: string) => `View ${title} case study`,
+    portfolioLabel: 'Portfolio · For hiring teams',
+    projectsTitle: 'Selected projects',
+    servicesEyebrow: 'Studio services · For clients',
+    servicesTitleFirst: 'A clear scope.',
+    servicesTitleSecond: 'A useful result.',
+    servicesDescription: 'From a focused UX/UI review to a designed, AI-prototyped and front-end-built project. Scope, timing and outputs are agreed before work begins.',
+    scopeIncludes: 'Scope includes',
+    youReceive: 'You receive',
+    requestPackage: 'Request this package',
+    requestPackageLabel: (name: string) => `Ask about ${name}`,
+    pricingNote: 'Replace the bracketed amounts before publishing. Final fees depend on the agreed scope; taxes and third-party costs are confirmed in the proposal.',
+    aboutEyebrow: 'About DeCode',
+    aboutTitleFirst: 'A designer who',
+    aboutTitleSecond: 'speaks code.',
+    aboutDescription: 'I’m Eloisa: a product designer and front-end developer turning complex problems into clear, characterful digital experiences. I work across UX, UI, AI-assisted prototyping and front-end development—bringing ideas from first sketch to working interface.',
+    contactEyebrow: 'New projects & collaborations',
+    contactTitleFirst: 'Let’s make',
+    contactTitleSecond: 'something good.',
+    email: 'hello@example.com',
+    footerCopyright: (year: number) => `© ${year} DeCode Studio · Eloisa Kompier`,
+    socialLinkedIn: 'LinkedIn',
+    socialInstagram: 'Instagram',
+  },
+  caseStudy: {
+    caseStudyLabel: (number: string) => `Case study · ${number}`,
+    coverLabel: 'Project visual placeholder',
+    overview: 'Overview',
+    client: 'Client',
+    role: 'Role',
+    year: 'Year',
+    duration: 'Duration',
+    collaborators: 'Collaborators',
+    challengeEyebrow: '01 · The challenge',
+    challengeTitleFirst: 'What needed to',
+    challengeTitleSecond: 'change?',
+    contextEyebrow: 'Project context',
+    constraintsTitleFirst: 'Constraints',
+    constraintsTitleSecond: 'and ownership.',
+    shapedBy: 'What shaped the work',
+    contribution: 'My contribution',
+    approachEyebrow: '02 · The approach',
+    approachTitleFirst: 'How the work',
+    approachTitleSecond: 'took shape.',
+    designBuildEyebrow: '03 · Design & build',
+    designBuildTitleFirst: 'From idea to',
+    designBuildTitleSecond: 'interface.',
+    deliverables: 'Deliverables',
+    addImage: 'Add image',
+    outcomeEyebrow: '04 · The outcome',
+    outcomeTitleFirst: 'What changed',
+    outcomeTitleSecond: 'because of the work?',
+    evidence: 'Evidence',
+    reflection: 'A note on the process',
+    nextProject: 'Next project',
+  },
+  packages: [
+    {
+      number: '01',
+      name: 'UX/UI Crit',
+      timing: '60–90 min · 1 session',
+      price: 'From €[price]',
+      description: 'A live walkthrough of one user flow or interface, with direct feedback on usability, visual hierarchy and next steps.',
+      scope: ['1 user flow or screen', 'Live 60–90 minute call', 'Up to 5 supplied screens'],
+      deliverable: 'Recorded call and 1-page summary',
+    },
+    {
+      number: '02',
+      name: 'UX/UI Review',
+      timing: '5 working days',
+      price: 'From €[price]',
+      description: 'A structured review of a defined product area, combining usability, interface and visual-design feedback with practical recommendations.',
+      scope: ['1 product area', 'Up to 10 key screens', '1 written findings deck', '1 team alignment call'],
+      deliverable: 'Annotated screens and prioritized findings',
+    },
+    {
+      number: '03',
+      name: 'Design + Build',
+      timing: 'Scoped per project',
+      price: 'Custom quote',
+      description: 'A focused product project from idea to working prototype, pairing UI design with AI-assisted prototyping and front-end development.',
+      scope: ['One agreed feature or small site', 'Design direction and UI', 'AI-assisted prototype where useful', 'Front-end build and responsive pass', 'Up to 2 review rounds'],
+      deliverable: 'Working prototype or agreed front-end pages',
+    },
+  ],
+  projects: [
+    {
+      slug: 'project-one',
+      number: '01',
+      title: 'Project title',
+      discipline: 'Brand identity · Digital',
+      tone: 'peach',
+      year: '2026',
+      role: 'Design & direction',
+      client: 'Project client',
+      summary: 'A short, clear introduction to what this project set out to change—and why it mattered.',
+      duration: 'Add project duration',
+      collaborators: 'Add collaborators or note that you worked independently',
+      challenge: 'Describe the user or business problem, who it affected, and why it mattered.',
+      constraints: ['Add the timeline, technical, content, or business constraints that shaped the work.'],
+      contribution: 'State what you personally owned, what you contributed, and what was handled by others.',
+      process: [
+        { title: 'Understand', description: 'Add the research, audit, or conversations that helped define the problem.' },
+        { title: 'Explore', description: 'Add the key concepts, experiments, and decisions that shaped the direction.' },
+        { title: 'Make', description: 'Add how the chosen direction was designed, tested, and delivered.' },
+      ],
+      designBuild: 'Explain the relevant UX, UI, prototyping, AI-assisted exploration, or front-end work. Remove anything that did not apply.',
+      deliverables: ['Add the final deliverables, such as a prototype, design system, or shipped interface.'],
+      outcome: 'Describe what changed or shipped. Keep this factual and distinguish completed outcomes from proposed next steps.',
+      evidence: ['Add a verified metric, user or stakeholder feedback, or a concrete launch detail. Remove this item if no evidence is available.'],
+      reflection: 'Add one useful learning or what you would explore next.',
+      gallery: ['Add hero image / key screen', 'Add flow or prototype detail', 'Add implementation detail'],
+    },
+    {
+      slug: 'project-two',
+      number: '02',
+      title: 'Project title',
+      discipline: 'Art direction · Editorial',
+      tone: 'blue',
+      year: '2026',
+      role: 'Art direction',
+      client: 'Project client',
+      summary: 'A short, clear introduction to the idea, audience and creative ambition behind this project.',
+      duration: 'Add project duration',
+      collaborators: 'Add collaborators or note that you worked independently',
+      challenge: 'Describe the user or business problem, who it affected, and why it mattered.',
+      constraints: ['Add the timeline, technical, content, or business constraints that shaped the work.'],
+      contribution: 'State what you personally owned, what you contributed, and what was handled by others.',
+      process: [
+        { title: 'Understand', description: 'Add the research, audit, or conversations that helped define the problem.' },
+        { title: 'Explore', description: 'Add the key concepts, experiments, and decisions that shaped the direction.' },
+        { title: 'Make', description: 'Add how the chosen direction was designed, tested, and delivered.' },
+      ],
+      designBuild: 'Explain the relevant UX, UI, prototyping, AI-assisted exploration, or front-end work. Remove anything that did not apply.',
+      deliverables: ['Add the final deliverables, such as a prototype, design system, or shipped interface.'],
+      outcome: 'Describe what changed or shipped. Keep this factual and distinguish completed outcomes from proposed next steps.',
+      evidence: ['Add a verified metric, user or stakeholder feedback, or a concrete launch detail. Remove this item if no evidence is available.'],
+      reflection: 'Add one useful learning or what you would explore next.',
+      gallery: ['Add hero image / key screen', 'Add flow or prototype detail', 'Add implementation detail'],
+    },
+    {
+      slug: 'project-three',
+      number: '03',
+      title: 'Project title',
+      discipline: 'Web experience · Strategy',
+      tone: 'yellow',
+      year: '2026',
+      role: 'UX & front-end',
+      client: 'Project client',
+      summary: 'A short, clear introduction to the problem, experience and result delivered for this project.',
+      duration: 'Add project duration',
+      collaborators: 'Add collaborators or note that you worked independently',
+      challenge: 'Describe the user or business problem, who it affected, and why it mattered.',
+      constraints: ['Add the timeline, technical, content, or business constraints that shaped the work.'],
+      contribution: 'State what you personally owned, what you contributed, and what was handled by others.',
+      process: [
+        { title: 'Understand', description: 'Add the research, audit, or conversations that helped define the problem.' },
+        { title: 'Explore', description: 'Add the key concepts, experiments, and decisions that shaped the direction.' },
+        { title: 'Make', description: 'Add how the chosen direction was designed, tested, and delivered.' },
+      ],
+      designBuild: 'Explain the relevant UX, UI, prototyping, AI-assisted exploration, or front-end work. Remove anything that did not apply.',
+      deliverables: ['Add the final deliverables, such as a prototype, design system, or shipped interface.'],
+      outcome: 'Describe what changed or shipped. Keep this factual and distinguish completed outcomes from proposed next steps.',
+      evidence: ['Add a verified metric, user or stakeholder feedback, or a concrete launch detail. Remove this item if no evidence is available.'],
+      reflection: 'Add one useful learning or what you would explore next.',
+      gallery: ['Add hero image / key screen', 'Add flow or prototype detail', 'Add implementation detail'],
+    },
+  ] satisfies Project[],
+} as const

@@ -8,9 +8,11 @@ Built with React, TypeScript, and Vite.
 
 ## Project case studies
 
-Edit the `projects` data in `src/App.tsx` to add or update a case study. Each project can include its challenge, constraints, personal contribution, process, design/build work, deliverables, outcome, evidence, reflection, and gallery captions. Optional sections are omitted when their fields are left out.
+Edit the `projects` data in `src/i18n.ts` to add or update a case study. Each project can include its challenge, constraints, personal contribution, process, design/build work, deliverables, outcome, evidence, reflection, and gallery captions. Optional sections are omitted when their fields are left out.
 
 Replace the example prompts and gallery placeholders with accurate project-specific content and visuals. Only include verified outcomes; evidence and reflection can be omitted when they are not relevant or available.
+
+All user-facing application copy, service package content, metadata, and sample project content live in the `en` dictionary in `src/i18n.ts`.
 
 ## Vite Template Notes
 
