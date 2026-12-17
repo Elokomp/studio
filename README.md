@@ -1,4 +1,10 @@
-# React + TypeScript + Vite
+# Studio Portfolio
+
+Digital studio showcasing my latest creative endeavours.
+
+Built with React, TypeScript, and Vite.
+
+## Vite Template Notes
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
