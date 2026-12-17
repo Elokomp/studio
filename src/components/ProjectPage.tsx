@@ -25,6 +25,8 @@ export function ProjectPage({ project, projects, copy, locale }: {
         <div>
           <p className="eyebrow">{copy.caseStudyLabel.replace('{number}', project.number)}</p>
           <h1>{project.title}</h1>
+          <h1>Hi I am Elo
+          </h1>
         </div>
         <p>{project.discipline}</p>
       </section>
