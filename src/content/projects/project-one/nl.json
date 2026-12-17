@@ -1,0 +1,30 @@
+{
+  "slug": "project-one",
+  "number": "01",
+  "title": "Projecttitel",
+  "discipline": "Merkidentiteit · Digitaal",
+  "tone": "peach",
+  "year": "2026",
+  "role": "Ontwerp & creatieve richting",
+  "client": "Projectklant",
+  "summary": "Een korte introductie: wat moest dit project veranderen en waarom was dat belangrijk?",
+  "duration": "Vul de projectduur in",
+  "collaborators": "Vermeld samenwerkers en hun rollen, of geef aan dat je zelfstandig werkte",
+  "challenge": "Beschrijf het probleem voor gebruikers of de organisatie, wie ermee te maken had en waarom het belangrijk was.",
+  "constraints": ["Beschrijf de planning en technische, inhoudelijke of zakelijke beperkingen."],
+  "contribution": "Beschrijf waarvoor jij verantwoordelijk was en wat anderen hebben bijgedragen.",
+  "process": [
+    { "title": "Begrijpen", "description": "Beschrijf het onderzoek of de gesprekken waarmee je het probleem afbakende." },
+    { "title": "Verkennen", "description": "Beschrijf de concepten en keuzes die de richting bepaalden." },
+    { "title": "Maken", "description": "Beschrijf hoe de oplossing is ontworpen, getest en opgeleverd." }
+  ],
+  "designBuild": "Beschrijf de relevante UX, UI, AI-ondersteunde prototyping en front-endontwikkeling.",
+  "deliverables": ["Noem wat daadwerkelijk is opgeleverd, zoals een prototype of live interface."],
+  "gallery": [
+    { "src": "/projects/project-one/screen-01.webp", "alt": "Beschrijf het belangrijkste projectscherm", "caption": "Belangrijk scherm" },
+    { "src": "/projects/project-one/screen-02.webp", "alt": "Beschrijf de prototypeflow", "caption": "Prototypeflow" }
+  ],
+  "outcome": "Beschrijf wat is veranderd of live is gegaan. Blijf bij de feiten.",
+  "evidence": ["Voeg een geverifieerd cijfer, feedback of lanceringsdetail toe; verwijder dit als het ontbreekt."],
+  "reflection": "Beschrijf een belangrijke les of wat je hierna zou onderzoeken."
+}

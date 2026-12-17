@@ -1,0 +1,27 @@
+{
+  "slug": "project-two",
+  "number": "02",
+  "title": "Título del proyecto",
+  "discipline": "Dirección de arte · Editorial",
+  "tone": "blue",
+  "year": "2026",
+  "role": "Dirección de arte",
+  "client": "Cliente del proyecto",
+  "summary": "Presenta la idea, el público y la ambición creativa de este proyecto.",
+  "duration": "Añade la duración del proyecto",
+  "collaborators": "Añade colaboradores y funciones",
+  "challenge": "Describe el problema del público o del negocio y por qué era importante.",
+  "constraints": ["Añade los plazos y las limitaciones reales de contenido o producción."],
+  "contribution": "Explica de qué te encargaste y cómo colaboraste con otras personas.",
+  "process": [
+    { "title": "Entender", "description": "Añade la investigación o las conversaciones que dieron forma al briefing." },
+    { "title": "Explorar", "description": "Añade los conceptos visuales y las decisiones que marcaron la dirección." },
+    { "title": "Entregar", "description": "Explica cómo se produjo y entregó la dirección elegida." }
+  ],
+  "designBuild": "Describe tu aportación al diseño, prototipado y desarrollo cuando sea relevante.",
+  "deliverables": ["Enumera los entregables finales y confirmados del proyecto."],
+  "gallery": [{ "src": "/projects/project-two/screen-01.webp", "alt": "Describe el detalle del proyecto", "caption": "Detalle seleccionado" }],
+  "outcome": "Describe qué se entregó y qué cambió.",
+  "evidence": ["Añade comentarios o resultados verificados; elimínalo si no los hay."],
+  "reflection": "Añade un aprendizaje o una siguiente pregunta."
+}

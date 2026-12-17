@@ -1,0 +1,27 @@
+{
+  "slug": "project-two",
+  "number": "02",
+  "title": "Titolo del progetto",
+  "discipline": "Art direction · Editoriale",
+  "tone": "blue",
+  "year": "2026",
+  "role": "Art direction",
+  "client": "Cliente del progetto",
+  "summary": "Presenta l’idea, il pubblico e l’ambizione creativa di questo progetto.",
+  "duration": "Aggiungi la durata del progetto",
+  "collaborators": "Aggiungi collaboratori e ruoli",
+  "challenge": "Descrivi il problema del pubblico o dell’organizzazione e perché era importante.",
+  "constraints": ["Aggiungi le tempistiche e i vincoli reali di contenuto o produzione."],
+  "contribution": "Spiega di cosa ti sei occupata e come hai collaborato con gli altri.",
+  "process": [
+    { "title": "Comprendere", "description": "Aggiungi la ricerca o le conversazioni che hanno guidato il brief." },
+    { "title": "Esplorare", "description": "Aggiungi i concept visivi e le decisioni che hanno definito la direzione." },
+    { "title": "Consegnare", "description": "Spiega come la direzione scelta è stata realizzata e consegnata." }
+  ],
+  "designBuild": "Descrivi il tuo contributo a design, prototipazione e sviluppo, se pertinente.",
+  "deliverables": ["Elenca i risultati finali e confermati del progetto."],
+  "gallery": [{ "src": "/projects/project-two/screen-01.webp", "alt": "Descrivi il dettaglio del progetto", "caption": "Dettaglio selezionato" }],
+  "outcome": "Descrivi cosa è stato consegnato e cosa è cambiato.",
+  "evidence": ["Aggiungi feedback o risultati verificati; rimuovi se non disponibili."],
+  "reflection": "Aggiungi una lezione o una domanda per il futuro."
+}

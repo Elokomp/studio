@@ -1,0 +1,27 @@
+{
+  "slug": "project-three",
+  "number": "03",
+  "title": "Project title",
+  "discipline": "Web experience · Strategy",
+  "tone": "yellow",
+  "year": "2026",
+  "role": "UX & front-end",
+  "client": "Project client",
+  "summary": "Introduce the problem, the experience you created, and the result.",
+  "duration": "Add project duration",
+  "collaborators": "Add collaborators and roles",
+  "challenge": "Describe the user need, business goal, and why the existing experience needed attention.",
+  "constraints": ["Add the actual technical, timeline, or content constraints."],
+  "contribution": "Clarify your design and development ownership and any shared responsibilities.",
+  "process": [
+    { "title": "Understand", "description": "Add the evidence and context used to define the need." },
+    { "title": "Prototype", "description": "Add the interactions or UI concepts explored and tested." },
+    { "title": "Build", "description": "Add how the interface was implemented and prepared for release." }
+  ],
+  "designBuild": "Describe the UX, UI, AI-assisted prototyping, and front-end implementation you completed.",
+  "deliverables": ["List the actual design and development deliverables."],
+  "gallery": [{ "src": "/projects/project-three/screen-01.webp", "alt": "Describe the interface", "caption": "Interface detail" }],
+  "outcome": "Describe what shipped and the verified impact.",
+  "evidence": ["Add verified launch, usage, or feedback evidence; remove if unavailable."],
+  "reflection": "Add what you learned or would improve next."
+}

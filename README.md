@@ -6,13 +6,21 @@ DeCode presents selected professional work and studio services spanning UX/UI re
 
 Built with React, TypeScript, and Vite.
 
-## Project case studies
+## Adding a project
 
-Edit the `projects` data in `src/i18n.ts` to add or update a case study. Each project can include its challenge, constraints, personal contribution, process, design/build work, deliverables, outcome, evidence, reflection, and gallery captions. Optional sections are omitted when their fields are left out.
+Each project has its own folder with one JSON file per language in `src/content/projects/`. To add a project:
 
-Replace the example prompts and gallery placeholders with accurate project-specific content and visuals. Only include verified outcomes; evidence and reflection can be omitted when they are not relevant or available.
+1. Create `src/content/projects/<slug>/`.
+2. Copy `src/content/project-template.json` to `<slug>/en.json`, then translate the project content into `nl.json`, `pt.json`, `es.json`, and `it.json`.
+3. Keep the same `slug` and `number` in each language file. Translate all visible content, including image alt text and captions.
+4. Put shared project images in `public/projects/<slug>/` and update each `src` path (for example, `/projects/<slug>/cover.webp`).
+5. Add localized service package text to the matching file in `src/content/services/` when needed.
 
-All user-facing application copy, service package content, metadata, and sample project content live in the `en` dictionary in `src/i18n.ts`.
+The app discovers locale and project JSON automatically; no imports are needed when adding a project or locale file. Shared interface labels live in `src/content/locales/`. Reusable project components live in `src/components/`.
+
+Choose a language from the site dropdown. English uses `/`; Dutch, Portuguese, Spanish, and Italian use `/nl/`, `/pt/`, `/es/`, and `/it/`. The URL preserves the current project hash when switching language.
+
+Only include verified outcomes. Evidence, reflection, cover images, and other sections are optional; remove fields that do not apply. If a translation file is missing, the project will not appear in that language, so add all five files before publishing.
 
 ## Vite Template Notes
 

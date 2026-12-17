@@ -1,0 +1,27 @@
+{
+  "slug": "project-three",
+  "number": "03",
+  "title": "Título do projeto",
+  "discipline": "Experiência web · Estratégia",
+  "tone": "yellow",
+  "year": "2026",
+  "role": "UX e front-end",
+  "client": "Cliente do projeto",
+  "summary": "Apresente o problema, a experiência criada e o resultado.",
+  "duration": "Adicione a duração do projeto",
+  "collaborators": "Adicione colaboradores e funções",
+  "challenge": "Descreva a necessidade das pessoas utilizadoras, o objetivo do negócio e por que a experiência precisava de melhorar.",
+  "constraints": ["Adicione as restrições reais de tecnologia, prazo ou conteúdo."],
+  "contribution": "Explique sua responsabilidade em design e desenvolvimento e o que foi compartilhado.",
+  "process": [
+    { "title": "Entender", "description": "Adicione as evidências e o contexto usados para definir a necessidade." },
+    { "title": "Prototipar", "description": "Adicione as interações ou conceitos de UI explorados e testados." },
+    { "title": "Desenvolver", "description": "Explique como a interface foi implementada e preparada para lançamento." }
+  ],
+  "designBuild": "Descreva o trabalho realizado em UX, UI, prototipagem com IA e desenvolvimento front-end.",
+  "deliverables": ["Liste as entregas reais de design e desenvolvimento."],
+  "gallery": [{ "src": "/projects/project-three/screen-01.webp", "alt": "Descreva a interface", "caption": "Detalhe da interface" }],
+  "outcome": "Descreva o que foi lançado e o impacto comprovado.",
+  "evidence": ["Adicione dados verificados de lançamento, uso ou feedback; remova se não houver."],
+  "reflection": "Adicione o que aprendeu ou o que melhoraria a seguir."
+}

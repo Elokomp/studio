@@ -1,0 +1,29 @@
+[
+  {
+    "number": "01",
+    "name": "UX/UI Crit",
+    "timing": "60–90 min · 1 session",
+    "price": "From €[price]",
+    "description": "A live walkthrough of one user flow or interface, with direct feedback on usability, visual hierarchy and next steps.",
+    "scope": ["1 user flow or screen", "Live 60–90 minute call", "Up to 5 supplied screens"],
+    "deliverable": "Recorded call and 1-page summary"
+  },
+  {
+    "number": "02",
+    "name": "UX/UI Review",
+    "timing": "5 working days",
+    "price": "From €[price]",
+    "description": "A structured review of a defined product area, combining usability, interface and visual-design feedback with practical recommendations.",
+    "scope": ["1 product area", "Up to 10 key screens", "1 written findings deck", "1 team alignment call"],
+    "deliverable": "Annotated screens and prioritized findings"
+  },
+  {
+    "number": "03",
+    "name": "Design + Build",
+    "timing": "Scoped per project",
+    "price": "Custom quote",
+    "description": "A focused product project from idea to working prototype, pairing UI design with AI-assisted prototyping and front-end development.",
+    "scope": ["One agreed feature or small site", "Design direction and UI", "AI-assisted prototype where useful", "Front-end build and responsive pass", "Up to 2 review rounds"],
+    "deliverable": "Working prototype or agreed front-end pages"
+  }
+]

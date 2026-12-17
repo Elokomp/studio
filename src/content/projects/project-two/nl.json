@@ -1,0 +1,27 @@
+{
+  "slug": "project-two",
+  "number": "02",
+  "title": "Projecttitel",
+  "discipline": "Art direction · Redactioneel",
+  "tone": "blue",
+  "year": "2026",
+  "role": "Art direction",
+  "client": "Projectklant",
+  "summary": "Introduceer het idee, de doelgroep en de creatieve ambitie van dit project.",
+  "duration": "Vul de projectduur in",
+  "collaborators": "Vermeld samenwerkers en hun rollen",
+  "challenge": "Beschrijf het probleem voor de doelgroep of organisatie en waarom het belangrijk was.",
+  "constraints": ["Beschrijf de echte planning en inhoudelijke of productietechnische beperkingen."],
+  "contribution": "Beschrijf jouw verantwoordelijkheid en hoe je met anderen samenwerkte.",
+  "process": [
+    { "title": "Begrijpen", "description": "Beschrijf het onderzoek of de gesprekken die de briefing vormgaven." },
+    { "title": "Verkennen", "description": "Beschrijf de visuele concepten en keuzes die de richting bepaalden." },
+    { "title": "Opleveren", "description": "Beschrijf hoe de gekozen richting is geproduceerd en opgeleverd." }
+  ],
+  "designBuild": "Beschrijf jouw bijdrage aan ontwerp, prototyping en ontwikkeling waar relevant.",
+  "deliverables": ["Noem de definitieve, bevestigde projectopleveringen."],
+  "gallery": [{ "src": "/projects/project-two/screen-01.webp", "alt": "Beschrijf het projectdetail", "caption": "Geselecteerd detail" }],
+  "outcome": "Beschrijf wat is opgeleverd en wat er veranderde.",
+  "evidence": ["Voeg geverifieerde feedback of resultaten toe; verwijder dit als het ontbreekt."],
+  "reflection": "Beschrijf een les of vervolgvraag."
+}

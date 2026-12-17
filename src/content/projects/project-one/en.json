@@ -1,0 +1,30 @@
+{
+  "slug": "project-one",
+  "number": "01",
+  "title": "Project title",
+  "discipline": "Brand identity · Digital",
+  "tone": "peach",
+  "year": "2026",
+  "role": "Design & direction",
+  "client": "Project client",
+  "summary": "A short introduction to what this project set out to change—and why it mattered.",
+  "duration": "Add project duration",
+  "collaborators": "Add collaborators or note that you worked independently",
+  "challenge": "Describe the user or business problem, who it affected, and why it mattered.",
+  "constraints": ["Add the timeline, technical, content, or business constraints that shaped the work."],
+  "contribution": "State what you personally owned and what others contributed.",
+  "process": [
+    { "title": "Understand", "description": "Add the research or conversations that helped define the problem." },
+    { "title": "Explore", "description": "Add the concepts and decisions that shaped the direction." },
+    { "title": "Make", "description": "Add how the solution was designed, tested, and delivered." }
+  ],
+  "designBuild": "Describe the relevant UX, UI, AI-assisted prototyping, and front-end work.",
+  "deliverables": ["List the actual deliverables, such as a prototype or shipped interface."],
+  "gallery": [
+    { "src": "/projects/project-one/screen-01.webp", "alt": "Describe the key project screen", "caption": "Key screen" },
+    { "src": "/projects/project-one/screen-02.webp", "alt": "Describe the prototype flow", "caption": "Prototype flow" }
+  ],
+  "outcome": "Describe what changed or shipped. Keep it factual.",
+  "evidence": ["Add a verified metric, feedback, or launch detail; remove if unavailable."],
+  "reflection": "Add one useful learning or what you would explore next."
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "number": "01",
+    "name": "Sesión UX/UI",
+    "timing": "60–90 min · 1 sesión",
+    "price": "Desde €[precio]",
+    "description": "Una revisión en directo de un flujo o interfaz, con comentarios concretos sobre usabilidad, jerarquía visual y próximos pasos.",
+    "scope": ["1 flujo o pantalla", "Sesión en directo de 60–90 minutos", "Hasta 5 pantallas proporcionadas"],
+    "deliverable": "Grabación de la sesión y resumen de 1 página"
+  },
+  {
+    "number": "02",
+    "name": "Revisión UX/UI",
+    "timing": "5 días laborables",
+    "price": "Desde €[precio]",
+    "description": "Una revisión estructurada de un área definida del producto, con recomendaciones prácticas sobre usabilidad, interfaz y diseño visual.",
+    "scope": ["1 área del producto", "Hasta 10 pantallas clave", "1 presentación de hallazgos", "1 sesión de alineación con el equipo"],
+    "deliverable": "Pantallas anotadas y recomendaciones priorizadas"
+  },
+  {
+    "number": "03",
+    "name": "Diseño + Desarrollo",
+    "timing": "Acordado por proyecto",
+    "price": "Presupuesto personalizado",
+    "description": "Un proyecto de producto concreto, desde la idea hasta un prototipo funcional, combinando diseño UI, prototipado con IA y desarrollo front-end.",
+    "scope": ["Una funcionalidad acordada o un sitio pequeño", "Dirección de diseño e interfaz", "Prototipo con IA cuando aporte valor", "Desarrollo front-end adaptable", "Hasta 2 rondas de revisión"],
+    "deliverable": "Prototipo funcional o páginas front-end acordadas"
+  }
+]

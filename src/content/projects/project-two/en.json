@@ -1,0 +1,27 @@
+{
+  "slug": "project-two",
+  "number": "02",
+  "title": "Project title",
+  "discipline": "Art direction · Editorial",
+  "tone": "blue",
+  "year": "2026",
+  "role": "Art direction",
+  "client": "Project client",
+  "summary": "Introduce the idea, audience, and creative ambition behind this project.",
+  "duration": "Add project duration",
+  "collaborators": "Add collaborators and roles",
+  "challenge": "Describe the audience or business problem and why it mattered.",
+  "constraints": ["Add the real timeline, content, or production constraints."],
+  "contribution": "Explain what you owned and how you worked with others.",
+  "process": [
+    { "title": "Understand", "description": "Add the research or conversations that informed the brief." },
+    { "title": "Explore", "description": "Add the visual concepts and decisions that shaped the direction." },
+    { "title": "Deliver", "description": "Add how the selected direction was produced and delivered." }
+  ],
+  "designBuild": "Describe your design, prototyping, and development contribution where relevant.",
+  "deliverables": ["List the final, confirmed project deliverables."],
+  "gallery": [{ "src": "/projects/project-two/screen-01.webp", "alt": "Describe the project detail", "caption": "Selected detail" }],
+  "outcome": "Describe what was delivered and what changed.",
+  "evidence": ["Add verified feedback or results; remove if unavailable."],
+  "reflection": "Add a learning or a next question."
+}

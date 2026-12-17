@@ -1,0 +1,29 @@
+[
+  {
+    "number": "01",
+    "name": "UX/UI-sessie",
+    "timing": "60–90 min · 1 sessie",
+    "price": "Vanaf €[prijs]",
+    "description": "Een live walkthrough van één gebruikersflow of interface, met directe feedback op gebruiksgemak, visuele hiërarchie en vervolgstappen.",
+    "scope": ["1 gebruikersflow of scherm", "Live gesprek van 60–90 minuten", "Maximaal 5 aangeleverde schermen"],
+    "deliverable": "Opgenomen gesprek en samenvatting van 1 pagina"
+  },
+  {
+    "number": "02",
+    "name": "UX/UI-review",
+    "timing": "5 werkdagen",
+    "price": "Vanaf €[prijs]",
+    "description": "Een gestructureerde review van een afgebakend productonderdeel, met feedback op gebruiksgemak, interface en visueel ontwerp.",
+    "scope": ["1 productonderdeel", "Maximaal 10 belangrijke schermen", "1 deck met bevindingen", "1 afstemmingsgesprek met het team"],
+    "deliverable": "Geannoteerde schermen en geprioriteerde aanbevelingen"
+  },
+  {
+    "number": "03",
+    "name": "Design + Build",
+    "timing": "Op maat per project",
+    "price": "Prijs op aanvraag",
+    "description": "Een afgebakend productproject van idee tot werkend prototype, met UI-ontwerp, AI-ondersteunde prototyping en front-endontwikkeling.",
+    "scope": ["Eén afgesproken feature of kleine website", "Ontwerprichting en UI", "AI-prototype waar dit nuttig is", "Front-endbouw en responsive uitwerking", "Maximaal 2 feedbackrondes"],
+    "deliverable": "Werkend prototype of afgesproken front-endpagina’s"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "slug": "project-three",
+  "number": "03",
+  "title": "Projecttitel",
+  "discipline": "Webervaring · Strategie",
+  "tone": "yellow",
+  "year": "2026",
+  "role": "UX & front-end",
+  "client": "Projectklant",
+  "summary": "Introduceer het probleem, de ervaring die je hebt gemaakt en het resultaat.",
+  "duration": "Vul de projectduur in",
+  "collaborators": "Vermeld samenwerkers en hun rollen",
+  "challenge": "Beschrijf de gebruikersbehoefte, het zakelijke doel en waarom de bestaande ervaring aandacht nodig had.",
+  "constraints": ["Beschrijf de echte technische beperkingen, planning of inhoudelijke randvoorwaarden."],
+  "contribution": "Maak duidelijk waarvoor jij verantwoordelijk was in ontwerp en ontwikkeling en wat gedeeld was.",
+  "process": [
+    { "title": "Begrijpen", "description": "Beschrijf de informatie en context waarmee je de behoefte bepaalde." },
+    { "title": "Prototypen", "description": "Beschrijf de interacties of UI-concepten die je hebt verkend en getest." },
+    { "title": "Bouwen", "description": "Beschrijf hoe de interface is ontwikkeld en klaargemaakt voor release." }
+  ],
+  "designBuild": "Beschrijf jouw UX-, UI-, AI-prototyping- en front-endwerk.",
+  "deliverables": ["Noem de daadwerkelijke ontwerp- en ontwikkelopleveringen."],
+  "gallery": [{ "src": "/projects/project-three/screen-01.webp", "alt": "Beschrijf de interface", "caption": "Interface-detail" }],
+  "outcome": "Beschrijf wat live is gegaan en de bewezen impact.",
+  "evidence": ["Voeg geverifieerde lancerings-, gebruiks- of feedbackgegevens toe; verwijder als ze ontbreken."],
+  "reflection": "Beschrijf wat je hebt geleerd of hierna zou verbeteren."
+}

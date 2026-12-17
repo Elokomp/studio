@@ -1,0 +1,30 @@
+{
+  "slug": "project-one",
+  "number": "01",
+  "title": "Titolo del progetto",
+  "discipline": "Identità di marca · Digitale",
+  "tone": "peach",
+  "year": "2026",
+  "role": "Design e direzione",
+  "client": "Cliente del progetto",
+  "summary": "Una breve introduzione: cosa voleva cambiare questo progetto e perché era importante?",
+  "duration": "Aggiungi la durata del progetto",
+  "collaborators": "Indica collaboratori e ruoli oppure specifica che hai lavorato in autonomia",
+  "challenge": "Descrivi il problema delle persone o dell’organizzazione, chi coinvolgeva e perché era importante.",
+  "constraints": ["Aggiungi tempi e vincoli tecnici, di contenuto o aziendali."],
+  "contribution": "Spiega di cosa ti sei occupata e cosa hanno realizzato gli altri.",
+  "process": [
+    { "title": "Comprendere", "description": "Aggiungi la ricerca o le conversazioni che hanno definito il problema." },
+    { "title": "Esplorare", "description": "Aggiungi i concetti e le decisioni che hanno guidato la direzione." },
+    { "title": "Realizzare", "description": "Spiega come la soluzione è stata progettata, testata e consegnata." }
+  ],
+  "designBuild": "Descrivi il lavoro pertinente di UX, UI, prototipazione assistita dall’IA e sviluppo front-end.",
+  "deliverables": ["Elenca solo i risultati effettivamente consegnati, come un prototipo o un’interfaccia pubblicata."],
+  "gallery": [
+    { "src": "/projects/project-one/screen-01.webp", "alt": "Descrivi la schermata principale del progetto", "caption": "Schermata principale" },
+    { "src": "/projects/project-one/screen-02.webp", "alt": "Descrivi il flusso del prototipo", "caption": "Flusso del prototipo" }
+  ],
+  "outcome": "Descrivi cosa è cambiato o è stato pubblicato. Usa informazioni verificabili.",
+  "evidence": ["Aggiungi un dato verificato, un feedback o un dettaglio del lancio; rimuovi se non disponibile."],
+  "reflection": "Aggiungi una lezione o cosa vorresti approfondire."
+}

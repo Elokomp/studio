@@ -1,0 +1,52 @@
+{
+  "slug": "project-slug",
+  "number": "04",
+  "title": "Project title",
+  "discipline": "UX · UI · Front-end",
+  "tone": "peach",
+  "year": "2026",
+  "role": "Your role",
+  "client": "Client or self-initiated",
+  "summary": "One or two sentences: what you made, for whom, and why it matters.",
+  "duration": "Project duration",
+  "collaborators": "Names and roles, or note that you worked independently",
+  "coverImage": {
+    "src": "/projects/project-slug/cover.webp",
+    "alt": "Meaningful description of the cover image"
+  },
+  "challenge": "Describe the user or business problem, audience, and important constraints.",
+  "constraints": [
+    "Add a real timeline, technical, content, or business constraint."
+  ],
+  "contribution": "State exactly what you owned and what collaborators owned.",
+  "process": [
+    {
+      "title": "Discover",
+      "description": "Research, audit, or conversations that informed the work."
+    },
+    {
+      "title": "Design",
+      "description": "Important concepts, UX/UI decisions, and prototype testing."
+    },
+    {
+      "title": "Build",
+      "description": "Implementation, handoff, or launch work relevant to this project."
+    }
+  ],
+  "designBuild": "Describe your design, AI-assisted prototyping, and front-end work. Remove parts that do not apply.",
+  "deliverables": [
+    "List only the things actually delivered."
+  ],
+  "gallery": [
+    {
+      "src": "/projects/project-slug/screen-01.webp",
+      "alt": "Describe the image for accessibility",
+      "caption": "What this image shows"
+    }
+  ],
+  "outcome": "State what shipped or changed. Separate confirmed outcomes from future plans.",
+  "evidence": [
+    "Add a verified metric, feedback, or launch detail; remove this field if unavailable."
+  ],
+  "reflection": "What did you learn, and what would you explore next?"
+}

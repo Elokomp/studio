@@ -1,0 +1,30 @@
+{
+  "slug": "project-one",
+  "number": "01",
+  "title": "Título do projeto",
+  "discipline": "Identidade de marca · Digital",
+  "tone": "peach",
+  "year": "2026",
+  "role": "Design e direção",
+  "client": "Cliente do projeto",
+  "summary": "Uma breve introdução: o que este projeto buscava mudar e por que isso era importante?",
+  "duration": "Adicione a duração do projeto",
+  "collaborators": "Adicione colaboradores e funções ou informe que trabalhou de forma independente",
+  "challenge": "Descreva o problema de negócio ou das pessoas utilizadoras, quem era afetado e por que isso importava.",
+  "constraints": ["Adicione os prazos e as restrições técnicas, de conteúdo ou de negócio."],
+  "contribution": "Explique o que ficou sob sua responsabilidade e o que foi feito por outras pessoas.",
+  "process": [
+    { "title": "Entender", "description": "Adicione a pesquisa ou as conversas que ajudaram a definir o problema." },
+    { "title": "Explorar", "description": "Adicione os conceitos e as decisões que definiram a direção." },
+    { "title": "Criar", "description": "Explique como a solução foi desenhada, testada e entregue." }
+  ],
+  "designBuild": "Descreva o trabalho relevante de UX, UI, prototipagem com IA e desenvolvimento front-end.",
+  "deliverables": ["Liste apenas as entregas reais, como um protótipo ou uma interface publicada."],
+  "gallery": [
+    { "src": "/projects/project-one/screen-01.webp", "alt": "Descreva o ecrã principal do projeto", "caption": "Ecrã principal" },
+    { "src": "/projects/project-one/screen-02.webp", "alt": "Descreva o fluxo do protótipo", "caption": "Fluxo do protótipo" }
+  ],
+  "outcome": "Descreva o que mudou ou foi lançado. Use informações factuais.",
+  "evidence": ["Adicione um indicador verificado, feedback ou detalhe do lançamento; remova se não houver."],
+  "reflection": "Adicione um aprendizado ou o que gostaria de investigar a seguir."
+}
