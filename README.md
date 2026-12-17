@@ -1,6 +1,8 @@
-# Studio Portfolio
+# DeCode Studio
 
-Digital studio showcasing my latest creative endeavours.
+Personal portfolio and independent studio website for Eloisa Kompier.
+
+DeCode presents selected professional work and studio services spanning UX/UI reviews, AI-assisted prototyping, and front-end development.
 
 Built with React, TypeScript, and Vite.
 
