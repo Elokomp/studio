@@ -6,6 +6,12 @@ DeCode presents selected professional work and studio services spanning UX/UI re
 
 Built with React, TypeScript, and Vite.
 
+## Project case studies
+
+Edit the `projects` data in `src/App.tsx` to add or update a case study. Each project can include its challenge, constraints, personal contribution, process, design/build work, deliverables, outcome, evidence, reflection, and gallery captions. Optional sections are omitted when their fields are left out.
+
+Replace the example prompts and gallery placeholders with accurate project-specific content and visuals. Only include verified outcomes; evidence and reflection can be omitted when they are not relevant or available.
+
 ## Vite Template Notes
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

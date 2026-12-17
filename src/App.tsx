@@ -31,7 +31,31 @@ const packages = [
   },
 ]
 
-const projects = [
+type Project = {
+  slug: string
+  number: string
+  title: string
+  discipline: string
+  tone: string
+  year: string
+  role: string
+  client: string
+  summary: string
+  duration?: string
+  collaborators?: string
+  challenge?: string
+  constraints?: string[]
+  contribution?: string
+  process?: { title: string; description: string }[]
+  designBuild?: string
+  deliverables?: string[]
+  outcome?: string
+  evidence?: string[]
+  reflection?: string
+  gallery?: string[]
+}
+
+const projects: Project[] = [
   {
     slug: 'project-one',
     number: '01',
@@ -42,6 +66,22 @@ const projects = [
     role: 'Design & direction',
     client: 'Project client',
     summary: 'A short, clear introduction to what this project set out to change—and why it mattered.',
+    duration: 'Add project duration',
+    collaborators: 'Add collaborators or note that you worked independently',
+    challenge: 'Describe the user or business problem, who it affected, and why it mattered.',
+    constraints: ['Add the timeline, technical, content, or business constraints that shaped the work.'],
+    contribution: 'State what you personally owned, what you contributed, and what was handled by others.',
+    process: [
+      { title: 'Understand', description: 'Add the research, audit, or conversations that helped define the problem.' },
+      { title: 'Explore', description: 'Add the key concepts, experiments, and decisions that shaped the direction.' },
+      { title: 'Make', description: 'Add how the chosen direction was designed, tested, and delivered.' },
+    ],
+    designBuild: 'Explain the relevant UX, UI, prototyping, AI-assisted exploration, or front-end work. Remove anything that did not apply.',
+    deliverables: ['Add the final deliverables, such as a prototype, design system, or shipped interface.'],
+    outcome: 'Describe what changed or shipped. Keep this factual and distinguish completed outcomes from proposed next steps.',
+    evidence: ['Add a verified metric, user or stakeholder feedback, or a concrete launch detail. Remove this item if no evidence is available.'],
+    reflection: 'Add one useful learning or what you would explore next.',
+    gallery: ['Add hero image / key screen', 'Add flow or prototype detail', 'Add implementation detail'],
   },
   {
     slug: 'project-two',
@@ -53,6 +93,22 @@ const projects = [
     role: 'Art direction',
     client: 'Project client',
     summary: 'A short, clear introduction to the idea, audience and creative ambition behind this project.',
+    duration: 'Add project duration',
+    collaborators: 'Add collaborators or note that you worked independently',
+    challenge: 'Describe the user or business problem, who it affected, and why it mattered.',
+    constraints: ['Add the timeline, technical, content, or business constraints that shaped the work.'],
+    contribution: 'State what you personally owned, what you contributed, and what was handled by others.',
+    process: [
+      { title: 'Understand', description: 'Add the research, audit, or conversations that helped define the problem.' },
+      { title: 'Explore', description: 'Add the key concepts, experiments, and decisions that shaped the direction.' },
+      { title: 'Make', description: 'Add how the chosen direction was designed, tested, and delivered.' },
+    ],
+    designBuild: 'Explain the relevant UX, UI, prototyping, AI-assisted exploration, or front-end work. Remove anything that did not apply.',
+    deliverables: ['Add the final deliverables, such as a prototype, design system, or shipped interface.'],
+    outcome: 'Describe what changed or shipped. Keep this factual and distinguish completed outcomes from proposed next steps.',
+    evidence: ['Add a verified metric, user or stakeholder feedback, or a concrete launch detail. Remove this item if no evidence is available.'],
+    reflection: 'Add one useful learning or what you would explore next.',
+    gallery: ['Add hero image / key screen', 'Add flow or prototype detail', 'Add implementation detail'],
   },
   {
     slug: 'project-three',
@@ -64,10 +120,26 @@ const projects = [
     role: 'UX & front-end',
     client: 'Project client',
     summary: 'A short, clear introduction to the problem, experience and result delivered for this project.',
+    duration: 'Add project duration',
+    collaborators: 'Add collaborators or note that you worked independently',
+    challenge: 'Describe the user or business problem, who it affected, and why it mattered.',
+    constraints: ['Add the timeline, technical, content, or business constraints that shaped the work.'],
+    contribution: 'State what you personally owned, what you contributed, and what was handled by others.',
+    process: [
+      { title: 'Understand', description: 'Add the research, audit, or conversations that helped define the problem.' },
+      { title: 'Explore', description: 'Add the key concepts, experiments, and decisions that shaped the direction.' },
+      { title: 'Make', description: 'Add how the chosen direction was designed, tested, and delivered.' },
+    ],
+    designBuild: 'Explain the relevant UX, UI, prototyping, AI-assisted exploration, or front-end work. Remove anything that did not apply.',
+    deliverables: ['Add the final deliverables, such as a prototype, design system, or shipped interface.'],
+    outcome: 'Describe what changed or shipped. Keep this factual and distinguish completed outcomes from proposed next steps.',
+    evidence: ['Add a verified metric, user or stakeholder feedback, or a concrete launch detail. Remove this item if no evidence is available.'],
+    reflection: 'Add one useful learning or what you would explore next.',
+    gallery: ['Add hero image / key screen', 'Add flow or prototype detail', 'Add implementation detail'],
   },
 ]
 
-function ProjectPage({ project }: { project: (typeof projects)[number] }) {
+function ProjectPage({ project }: { project: Project }) {
   const currentIndex = projects.findIndex((item) => item.slug === project.slug)
   const nextProject = projects[(currentIndex + 1) % projects.length]
 
@@ -99,39 +171,111 @@ function ProjectPage({ project }: { project: (typeof projects)[number] }) {
             <div><dt>Client</dt><dd>{project.client}</dd></div>
             <div><dt>Role</dt><dd>{project.role}</dd></div>
             <div><dt>Year</dt><dd>{project.year}</dd></div>
+            {project.duration && <div><dt>Duration</dt><dd>{project.duration}</dd></div>}
+            {project.collaborators && <div><dt>Collaborators</dt><dd>{project.collaborators}</dd></div>}
           </dl>
         </div>
       </section>
 
-      <section className="case-section">
-        <p className="eyebrow">01 · The challenge</p>
-        <h2>What needed to <em>change?</em></h2>
-        <p>Describe the central problem, the people affected and the reason the project existed. Keep this honest, specific and short.</p>
-      </section>
+      {project.challenge && (
+        <section className="case-section">
+          <p className="eyebrow">01 · The challenge</p>
+          <h2>What needed to <em>change?</em></h2>
+          <p>{project.challenge}</p>
+        </section>
+      )}
 
-      <section className="case-process">
-        <div className="case-process-heading">
-          <p className="eyebrow">02 · The process</p>
-          <h2>How we got <em>there.</em></h2>
-        </div>
-        <div className="process-grid">
-          <article><span>01</span><h3>Discovery</h3><p>Research, audit, stakeholder conversations and a shared definition of success.</p></article>
-          <article><span>02</span><h3>Direction</h3><p>Key ideas, concepts and decisions translated into a focused visual or experience direction.</p></article>
-          <article><span>03</span><h3>Delivery</h3><p>The selected solution developed, tested and prepared for the people who will use it.</p></article>
-        </div>
-      </section>
+      {(project.constraints || project.contribution) && (
+        <section className="case-constraints">
+          <div>
+            <p className="eyebrow">Project context</p>
+            <h2>Constraints<br /><em>and ownership.</em></h2>
+          </div>
+          <div className="constraint-details">
+            {project.constraints && (
+              <article>
+                <h3>What shaped the work</h3>
+                <ul>{project.constraints.map((constraint) => <li key={constraint}>{constraint}</li>)}</ul>
+              </article>
+            )}
+            {project.contribution && (
+              <article>
+                <h3>My contribution</h3>
+                <p>{project.contribution}</p>
+              </article>
+            )}
+          </div>
+        </section>
+      )}
 
-      <section className="case-gallery">
-        <div className="gallery-placeholder wide"><span>Image or prototype</span></div>
-        <div className="gallery-placeholder"><span>Detail view</span></div>
-        <div className="gallery-placeholder blue"><span>Detail view</span></div>
-      </section>
+      {project.process && project.process.length > 0 && (
+        <section className="case-process">
+          <div className="case-process-heading">
+            <p className="eyebrow">02 · The approach</p>
+            <h2>How the work <em>took shape.</em></h2>
+          </div>
+          <div className="process-grid">
+            {project.process.map((step, index) => (
+              <article key={step.title}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
-      <section className="case-section outcome">
-        <p className="eyebrow">03 · The outcome</p>
-        <h2>What improved,<br /><em>and what changed next?</em></h2>
-        <p>Share the final result, useful qualitative feedback and measurable outcomes where available. Avoid made-up metrics.</p>
-      </section>
+      {(project.designBuild || project.deliverables) && (
+        <section className="case-build">
+          <div>
+            <p className="eyebrow">03 · Design & build</p>
+            <h2>From idea to<br /><em>interface.</em></h2>
+          </div>
+          <div>
+            {project.designBuild && <p>{project.designBuild}</p>}
+            {project.deliverables && (
+              <>
+                <h3>Deliverables</h3>
+                <ul>{project.deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}</ul>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
+      {project.gallery && project.gallery.length > 0 && (
+        <section className="case-gallery">
+          {project.gallery.map((item, index) => (
+            <figure className={`gallery-item${index === 0 ? ' wide' : ''}`} key={item}>
+              <div className={`gallery-placeholder${index === 2 ? ' blue' : ''}`}><span>Add image</span></div>
+              <figcaption>{item}</figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
+
+      {project.outcome && (
+        <section className="case-section outcome">
+          <p className="eyebrow">04 · The outcome</p>
+          <h2>What changed<br /><em>because of the work?</em></h2>
+          <p>{project.outcome}</p>
+        </section>
+      )}
+
+      {project.evidence && project.evidence.length > 0 && (
+        <section className="case-evidence">
+          <p className="eyebrow">Evidence</p>
+          <ul>{project.evidence.map((item) => <li key={item}>{item}</li>)}</ul>
+        </section>
+      )}
+
+      {project.reflection && (
+        <section className="case-reflection">
+          <p className="eyebrow">A note on the process</p>
+          <p>{project.reflection}</p>
+        </section>
+      )}
 
       <section className="next-project">
         <p className="eyebrow">Next project</p>
@@ -152,9 +296,13 @@ function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      const slug = window.location.hash.replace('#project/', '')
+      const hash = window.location.hash
+      const isProjectRoute = hash.startsWith('#project/')
+      const slug = hash.replace('#project/', '')
       setActiveProject(projects.find((project) => project.slug === slug) ?? null)
-      window.scrollTo({ top: 0, behavior: 'instant' })
+      if (isProjectRoute) {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      }
     }
     window.addEventListener('hashchange', handleHashChange)
     return () => window.removeEventListener('hashchange', handleHashChange)
