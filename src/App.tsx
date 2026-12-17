@@ -42,6 +42,7 @@ function App() {
   }, [])
 
   if (activeProject) {
+    // Render the ProjectPage component when a project is active
     return <ProjectPage project={activeProject} projects={projects} copy={copy} locale={locale} />
   }
 
