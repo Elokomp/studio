@@ -16,3 +16,66 @@ html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; }
 a { color: inherit; }
 button, input, textarea { font: inherit; }
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: width 160ms ease, height 160ms ease, margin 160ms ease, background 160ms ease;
+}
+
+.custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  transition: width 160ms ease, height 160ms ease, margin 160ms ease, background 160ms ease;
+}
+
+.custom-cursor-dot.cursor-active {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--paper);
+}
+
+.custom-cursor-ring.cursor-active {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active * {
+    cursor: none;
+  }
+
+  .custom-cursor-active .custom-cursor-dot,
+  .custom-cursor-active .custom-cursor-ring {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none;
+  }
+}
