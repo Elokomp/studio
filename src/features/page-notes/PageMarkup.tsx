@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { getLocaleFromPath, localeContent } from '../../content/locales'
+import { getLocaleFromPath, localeContent, localeIds } from '../../content/locales'
 import './page-notes.css'
 
 type Audience = 'private' | 'eloisa'
 type AnnotationKind = 'question' | 'idea' | 'follow-up' | 'note'
+type MarkerColor = 'lemon' | 'peach' | 'mint' | 'sky' | 'lilac'
 
 const ANNOTATION_KINDS: { value: AnnotationKind; label: string; mark: string }[] = [
   { value: 'question', label: 'Question', mark: '?' },
@@ -14,8 +15,32 @@ const ANNOTATION_KINDS: { value: AnnotationKind; label: string; mark: string }[]
   { value: 'note', label: 'Note', mark: '·' },
 ]
 
+const MARKER_COLORS: { value: MarkerColor; label: string }[] = [
+  { value: 'lemon', label: 'Lemon' },
+  { value: 'peach', label: 'Peach' },
+  { value: 'mint', label: 'Mint' },
+  { value: 'sky', label: 'Sky' },
+  { value: 'lilac', label: 'Lilac' },
+]
+
 function getKindLabel(kind: AnnotationKind): string {
   return ANNOTATION_KINDS.find((option) => option.value === kind)?.label ?? 'Note'
+}
+
+function getAnnotationPageLabel(annotation: Annotation): string {
+  const segments = annotation.path.split('/').filter(Boolean)
+  const pageSegments = localeIds.includes(segments[0] as (typeof localeIds)[number])
+    ? segments.slice(1)
+    : segments
+  return pageSegments.length === 0 ? 'Home page' : annotation.pageTitle
+}
+
+type SelectionAnchor = {
+  quote: string
+  sectionIndex: number
+  occurrence: number
+  visualIndex?: number
+  bounds: { left: number; top: number; bottom: number }
 }
 
 type Annotation = {
@@ -30,6 +55,7 @@ type Annotation = {
   comment: string
   audience: Audience
   kind: AnnotationKind
+  markerColor: MarkerColor
   createdAt: string
 }
 
@@ -46,6 +72,7 @@ type PageSection = {
 
 type HighlightRect = {
   id: string
+  markerColor: MarkerColor
   left: number
   top: number
   width: number
@@ -159,6 +186,7 @@ function readAnnotations(): { annotations: Annotation[]; guideSeen: boolean; err
         && typeof item.comment === 'string'
         && (item.audience === 'private' || item.audience === 'eloisa')
         && (item.kind === undefined || ANNOTATION_KINDS.some((kind) => kind.value === item.kind))
+        && (item.markerColor === undefined || MARKER_COLORS.some((color) => color.value === item.markerColor))
         && typeof item.createdAt === 'string'
     })
     return valid
@@ -167,6 +195,7 @@ function readAnnotations(): { annotations: Annotation[]; guideSeen: boolean; err
             ...annotation,
             occurrence: annotation.occurrence ?? 0,
             kind: annotation.kind ?? 'note',
+            markerColor: annotation.markerColor ?? 'lemon',
           })),
           guideSeen,
           error: '',
@@ -220,6 +249,7 @@ function MarkupHighlights({
             if (rect.width > 0 && rect.height > 0) {
               nextRects.push({
                 id: annotation.id,
+                markerColor: annotation.markerColor,
                 left: rect.left,
                 top: rect.top,
                 width: rect.width,
@@ -252,6 +282,7 @@ function MarkupHighlights({
         <span
           key={`${rect.id}-${rect.left}-${rect.top}`}
           className="markup-highlight"
+          data-marker-color={rect.markerColor}
           style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
         />
       ))}
@@ -263,6 +294,7 @@ function MarkupHighlights({
             type="button"
             className="markup-pin"
             data-kind={annotation.kind}
+            data-marker-color={annotation.markerColor}
             key={`pin-${rect.id}`}
             style={{ left: rect.left - 13, top: rect.top - 13 }}
             onClick={() => onOpen(annotation, new DOMRect(rect.left, rect.top, rect.width, rect.height))}
@@ -292,18 +324,16 @@ export function PageMarkup() {
   const [draftComment, setDraftComment] = useState('')
   const [audience, setAudience] = useState<Audience>('private')
   const [draftKind, setDraftKind] = useState<AnnotationKind>('question')
+  const [draftMarkerColor, setDraftMarkerColor] = useState<MarkerColor>('lemon')
+  const [selectionPrompt, setSelectionPrompt] = useState<{ left: number; top: number } | null>(null)
   const [composerPosition, setComposerPosition] = useState({ left: 20, top: 20 })
   const [activeAnnotation, setActiveAnnotation] = useState<{ annotation: Annotation; left: number; top: number } | null>(null)
   const [status, setStatus] = useState('')
   const [printView, setPrintView] = useState<Annotation[] | null>(null)
   const [pendingNavigation, setPendingNavigation] = useState<Annotation | null>(null)
   const modalRef = useRef<HTMLElement>(null)
-  const storedSelection = useRef<{
-    quote: string
-    sectionIndex: number
-    occurrence: number
-    visualIndex?: number
-  } | null>(null)
+  const composerRef = useRef<HTMLFormElement>(null)
+  const storedSelection = useRef<SelectionAnchor | null>(null)
   const currentPath = location.pathname
   const currentPageTitle = pageTitle || document.title
   const currentAnnotations = annotations.filter((annotation) => annotation.path === currentPath)
@@ -326,71 +356,116 @@ export function PageMarkup() {
       setSections(getSections())
       setDraftQuote('')
       setActiveAnnotation(null)
+      setSelectionPrompt(null)
       storedSelection.current = null
     })
     return () => window.cancelAnimationFrame(frame)
   }, [currentPath])
 
+  const startDraft = useCallback((selection: SelectionAnchor) => {
+    storedSelection.current = selection
+    setActiveAnnotation(null)
+    setSelectionPrompt(null)
+    setDraftQuote(selection.quote)
+    setDraftComment('')
+    setAudience('private')
+    setDraftKind('question')
+    setDraftMarkerColor('lemon')
+    setComposerPosition({
+      left: Math.max(12, Math.min(selection.bounds.left, window.innerWidth - 340)),
+      top: Math.max(12, Math.min(selection.bounds.bottom + 12, window.innerHeight - 360)),
+    })
+  }, [])
+
+  useLayoutEffect(() => {
+    if (!draftQuote) return
+    const composer = composerRef.current
+    if (!composer) return
+
+    const rect = composer.getBoundingClientRect()
+    const left = Math.max(12, Math.min(composerPosition.left, window.innerWidth - rect.width - 12))
+    const top = Math.max(12, Math.min(composerPosition.top, window.innerHeight - rect.height - 12))
+    if (left !== composerPosition.left || top !== composerPosition.top) {
+      setComposerPosition({ left, top })
+    }
+  }, [composerPosition.left, composerPosition.top, draftQuote])
+
   useEffect(() => {
-    const startDraft = (quote: string, sectionElement: Element, bounds: DOMRect, occurrence: number, visualIndex?: number) => {
+    const makeAnchor = (
+      quote: string,
+      sectionElement: Element,
+      bounds: DOMRect,
+      occurrence: number,
+      visualIndex?: number,
+    ): SelectionAnchor | null => {
       const sectionIndex = Array.from(document.querySelectorAll('main section')).indexOf(sectionElement)
-      if (sectionIndex < 0) return
-      storedSelection.current = { quote, sectionIndex, occurrence, visualIndex }
-      setActiveAnnotation(null)
-      setDraftQuote(quote)
-      setDraftComment('')
-      setAudience('private')
-      setDraftKind('question')
-      setComposerPosition({
-        left: Math.max(12, Math.min(bounds.left, window.innerWidth - 340)),
-        top: Math.max(12, Math.min(bounds.bottom + 12, window.innerHeight - 300)),
-      })
+      if (sectionIndex < 0) return null
+      return {
+        quote,
+        sectionIndex,
+        occurrence,
+        visualIndex,
+        bounds: { left: bounds.left, top: bounds.top, bottom: bounds.bottom },
+      }
     }
 
     const handleSelection = (event: Event) => {
-      if (!mode) return
       if (event.target instanceof Element && event.target.closest('.page-markup-ui')) return
       const selection = window.getSelection()
       const selectedText = selection?.toString().trim() ?? ''
       const main = document.querySelector('main')
-      let sectionElement: Element | null = null
-      let visualIndex: number | undefined
-      let quote = selectedText
-      let occurrence = 0
-      let bounds: DOMRect | null = null
-
-      if (selection?.rangeCount && selectedText) {
+      if (selection?.rangeCount && selectedText && main) {
         const range = selection.getRangeAt(0)
-        if (!main?.contains(range.commonAncestorContainer)) return
-        sectionElement = (range.commonAncestorContainer instanceof Element
+        if (!main.contains(range.commonAncestorContainer)) {
+          setSelectionPrompt(null)
+          storedSelection.current = null
+          return
+        }
+        const sectionElement = (range.commonAncestorContainer instanceof Element
           ? range.commonAncestorContainer
           : range.commonAncestorContainer.parentElement)?.closest('main section') ?? null
-        bounds = range.getBoundingClientRect()
-        if (sectionElement) {
-          const beforeRange = document.createRange()
-          beforeRange.selectNodeContents(sectionElement)
-          beforeRange.setEnd(range.startContainer, range.startOffset)
-          occurrence = beforeRange.toString().split(quote).length - 1
+        if (!sectionElement) return
+        const beforeRange = document.createRange()
+        beforeRange.selectNodeContents(sectionElement)
+        beforeRange.setEnd(range.startContainer, range.startOffset)
+        const occurrence = beforeRange.toString().split(selectedText).length - 1
+        const anchor = makeAnchor(selectedText, sectionElement, range.getBoundingClientRect(), occurrence)
+        if (!anchor) return
+        if (mode) {
+          startDraft(anchor)
+        } else {
+          storedSelection.current = anchor
+          setSelectionPrompt({
+            left: Math.max(12, Math.min(anchor.bounds.left, window.innerWidth - 230)),
+            top: Math.max(12, Math.min(anchor.bounds.bottom + 10, window.innerHeight - 58)),
+          })
         }
-      } else if (event instanceof PointerEvent && event.target instanceof Element) {
+        return
+      }
+
+      if (!mode) {
+        setSelectionPrompt(null)
+        storedSelection.current = null
+        return
+      }
+
+      if (event instanceof PointerEvent && event.target instanceof Element) {
         const visual = event.target.closest<HTMLElement>('main figure, main .case-cover, main .project-image, main img, main article')
-        sectionElement = visual?.closest('main section') ?? null
+        const sectionElement = visual?.closest('main section') ?? null
         if (visual && sectionElement) {
           if (visual.closest('a')) return
           const visualElements = sectionElement.querySelectorAll<HTMLElement>('figure, .case-cover, .project-image, img, article')
-          visualIndex = Array.from(visualElements).indexOf(visual)
+          const visualIndex = Array.from(visualElements).indexOf(visual)
           const imageAlt = visual.matches('img')
             ? visual.getAttribute('alt')
             : visual.querySelector('img')?.getAttribute('alt')
           const caption = visual.querySelector('figcaption')?.textContent?.trim()
           const cardTitle = getText(visual.closest('article')?.querySelector<HTMLElement>('h1, h2, h3') ?? null)
-          quote = `Visual detail: ${imageAlt || caption || cardTitle || getText(visual) || 'Portfolio image'}`
-          bounds = visual.getBoundingClientRect()
+          const quote = `Visual detail: ${imageAlt || caption || cardTitle || getText(visual) || 'Portfolio image'}`
+          const anchor = makeAnchor(quote, sectionElement, visual.getBoundingClientRect(), 0, visualIndex)
+          if (anchor) startDraft(anchor)
         }
       }
-
-      if (!sectionElement || !quote || !bounds) return
-      startDraft(quote, sectionElement, bounds, occurrence, visualIndex)
     }
 
     const handleLinkedVisualAnnotation = (event: MouseEvent) => {
@@ -408,21 +483,40 @@ export function PageMarkup() {
       const caption = visual.querySelector('figcaption')?.textContent?.trim()
       const cardTitle = getText(visual.closest('article')?.querySelector<HTMLElement>('h1, h2, h3') ?? null)
       const quote = `Visual detail: ${imageAlt || caption || cardTitle || getText(visual) || 'Portfolio image'}`
+      const anchor = makeAnchor(quote, sectionElement, visual.getBoundingClientRect(), 0, visualIndex)
+      if (!anchor) return
 
       event.preventDefault()
       event.stopPropagation()
-      startDraft(quote, sectionElement, visual.getBoundingClientRect(), 0, visualIndex)
+      startDraft(anchor)
+    }
+
+    const dismissSelectionPrompt = (event: PointerEvent) => {
+      if (mode) return
+      if (event.target instanceof Element && event.target.closest('.page-markup-ui')) return
+      setSelectionPrompt(null)
+      storedSelection.current = null
+    }
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || mode) return
+      setSelectionPrompt(null)
+      storedSelection.current = null
     }
 
     document.addEventListener('pointerup', handleSelection)
     document.addEventListener('keyup', handleSelection)
     document.addEventListener('click', handleLinkedVisualAnnotation, true)
+    document.addEventListener('pointerdown', dismissSelectionPrompt, true)
+    document.addEventListener('keydown', handleEscape)
     return () => {
       document.removeEventListener('pointerup', handleSelection)
       document.removeEventListener('keyup', handleSelection)
       document.removeEventListener('click', handleLinkedVisualAnnotation, true)
+      document.removeEventListener('pointerdown', dismissSelectionPrompt, true)
+      document.removeEventListener('keydown', handleEscape)
     }
-  }, [mode])
+  }, [mode, startDraft])
 
   useEffect(() => {
     if (!pendingNavigation || pendingNavigation.path !== currentPath) return
@@ -508,6 +602,8 @@ export function PageMarkup() {
   }, [printView])
 
   const openMarkup = () => {
+    setSelectionPrompt(null)
+    storedSelection.current = null
     if (!guideSeen) setShowGuide(true)
     else setMode(true)
   }
@@ -515,6 +611,8 @@ export function PageMarkup() {
   const beginMarking = () => {
     setShowGuide(false)
     setGuideSeen(true)
+    setSelectionPrompt(null)
+    storedSelection.current = null
     try {
       localStorage.setItem(GUIDE_KEY, 'seen')
     } catch {
@@ -541,6 +639,7 @@ export function PageMarkup() {
       comment,
       audience,
       kind: draftKind,
+      markerColor: draftMarkerColor,
       createdAt: new Date().toISOString(),
     }
     persist([annotation, ...annotations])
@@ -552,6 +651,8 @@ export function PageMarkup() {
   }
 
   const openAnnotation = (annotation: Annotation, rect: DOMRect) => {
+    setSelectionPrompt(null)
+    storedSelection.current = null
     setActiveAnnotation({
       annotation,
       left: Math.max(12, Math.min(rect.left, window.innerWidth - 330)),
@@ -562,6 +663,9 @@ export function PageMarkup() {
   const navigateToAnnotation = (annotation: Annotation) => {
     setShowNotes(false)
     setMode(false)
+    setDraftQuote('')
+    setDraftComment('')
+    storedSelection.current = null
     setPendingNavigation(annotation)
     if (annotation.path !== currentPath) navigate(annotation.path)
   }
@@ -612,6 +716,40 @@ export function PageMarkup() {
 
       <MarkupHighlights annotations={annotations} path={currentPath} onOpen={openAnnotation} />
 
+      {selectionPrompt && !mode && !showGuide && !showNotes && (
+        <div
+          className="markup-selection-prompt page-markup-ui"
+          style={{ left: selectionPrompt.left, top: selectionPrompt.top }}
+          role="group"
+          aria-label="Add a note to selected text"
+        >
+          <span aria-hidden="true">✳</span>
+          <span>Keep this thought?</span>
+          <button
+            type="button"
+            onClick={() => {
+              const selection = storedSelection.current
+              if (!selection) return
+              setMode(true)
+              startDraft(selection)
+            }}
+          >
+            Add a note
+          </button>
+          <button
+            type="button"
+            className="markup-selection-dismiss"
+            onClick={() => {
+              setSelectionPrompt(null)
+              storedSelection.current = null
+            }}
+            aria-label="Dismiss note suggestion"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
       {!mode && !showGuide && !showNotes && (
         <button type="button" className="markup-launcher page-markup-ui" onClick={openMarkup} aria-label="Leave a note on this page">
           <span className="markup-launcher-icon" aria-hidden="true">
@@ -638,13 +776,25 @@ export function PageMarkup() {
         <div className="markup-toolbar page-markup-ui" role="toolbar" aria-label="Page markup tools">
           <span className="markup-toolbar-title">PAGE NOTES</span>
           <span className="markup-hint">Select text · Alt/Option-click a linked visual to note it</span>
-          <button type="button" onClick={() => { setShowNotes(true); setMode(false) }}>All notes <span>{annotations.length}</span></button>
-          <button type="button" onClick={() => setMode(false)}>Done</button>
+          <button type="button" onClick={() => {
+            setShowNotes(true)
+            setMode(false)
+            setDraftQuote('')
+            setDraftComment('')
+            storedSelection.current = null
+          }}>All notes <span>{annotations.length}</span></button>
+          <button type="button" onClick={() => {
+            setMode(false)
+            setDraftQuote('')
+            setDraftComment('')
+            storedSelection.current = null
+          }}>Done</button>
         </div>
       )}
 
       {draftQuote && mode && (
         <form
+          ref={composerRef}
           className="markup-composer page-markup-ui"
           style={{ left: composerPosition.left, top: composerPosition.top }}
           onSubmit={saveAnnotation}
@@ -668,6 +818,25 @@ export function PageMarkup() {
                 >
                   <span aria-hidden="true">{kind.mark}</span>
                   {kind.label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="markup-color-picker">
+            <legend>Marker color</legend>
+            <div>
+              {MARKER_COLORS.map((color) => (
+                <button
+                  type="button"
+                  key={color.value}
+                  className="markup-color-option"
+                  data-marker-color={color.value}
+                  aria-label={`${color.label} marker`}
+                  aria-pressed={draftMarkerColor === color.value}
+                  title={color.label}
+                  onClick={() => setDraftMarkerColor(color.value)}
+                >
+                  {draftMarkerColor === color.value && <span aria-hidden="true">✓</span>}
                 </button>
               ))}
             </div>
@@ -770,20 +939,38 @@ export function PageMarkup() {
                 <ol className="markup-note-list">
                   {annotations.map((annotation) => (
                     <li key={annotation.id}>
-                      <button type="button" className="markup-note-open" onClick={() => navigateToAnnotation(annotation)}>
-                        <span className="markup-note-body">
-                          <span className="markup-note-meta">
+                      <div className="markup-note-body">
+                        <div className="markup-note-heading">
+                          <span className="markup-note-location">
+                            <strong>{getAnnotationPageLabel(annotation)}</strong>
                             {annotation.section !== annotation.pageTitle && <small>{annotation.section}</small>}
+                          </span>
+                          <span className="markup-note-meta">
+                            <span
+                              className="markup-note-color"
+                              data-marker-color={annotation.markerColor}
+                              aria-label={`${MARKER_COLORS.find((color) => color.value === annotation.markerColor)?.label ?? 'Lemon'} marker`}
+                            />
                             <span className="markup-kind-tag" data-kind={annotation.kind}>{getKindLabel(annotation.kind)}</span>
                             <span className={`markup-audience-tag ${annotation.audience}`}>
                               {annotation.audience === 'eloisa' ? 'For Eloisa' : 'Private'}
                             </span>
                           </span>
-                          <q>{annotation.quote}</q>
-                          <span>{annotation.comment}</span>
-                        </span>
-                      </button>
-                      <button type="button" className="markup-delete" onClick={() => removeAnnotation(annotation.id)} aria-label="Delete this note">Delete</button>
+                        </div>
+                        <q>{annotation.quote}</q>
+                        <p>{annotation.comment}</p>
+                      </div>
+                      <div className="markup-note-actions">
+                        <button
+                          type="button"
+                          className="markup-note-open"
+                          onClick={() => navigateToAnnotation(annotation)}
+                          aria-label={`See note on ${getAnnotationPageLabel(annotation)}`}
+                        >
+                          See note <span aria-hidden="true">↗</span>
+                        </button>
+                        <button type="button" className="markup-delete" onClick={() => removeAnnotation(annotation.id)} aria-label="Delete this note">Delete</button>
+                      </div>
                     </li>
                   ))}
                 </ol>
