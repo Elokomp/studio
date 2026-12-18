@@ -1,11 +1,14 @@
+import { Link } from 'react-router-dom'
 import type { Project } from '../content/project'
-import { localePath, type Locale, type SiteCopy } from '../content/locales'
+import { type Locale, type SiteCopy } from '../content/locales'
 
 export function ProjectCard({ project, copy, locale }: { project: Project; copy: SiteCopy; locale: Locale }) {
+  const projectPath = locale === 'en' ? `/project/${project.slug}` : `/${locale}/project/${project.slug}`
+
   return (
     <article className="project">
-      <a
-        href={`${localePath(locale, window.location.pathname)}#project/${project.slug}`}
+      <Link
+        to={projectPath}
         aria-label={copy.viewProjectLabel.replace('{title}', project.title)}
       >
         <div className={`project-image ${project.tone}`}>
@@ -29,7 +32,7 @@ export function ProjectCard({ project, copy, locale }: { project: Project; copy:
           <h1>{project.title}</h1>
           <p>{project.discipline}</p>
         </div>
-      </a>
+      </Link>
     </article>
   )
 }

@@ -403,3 +403,13 @@ footer a { position: relative; text-decoration: none; }
   .gallery-item.wide { grid-column: 1; }
   .gallery-item.wide .gallery-placeholder { aspect-ratio: 1.2; }
 }
+
+.nav nav a {
+  text-decoration: none;
+}
+
+.nav nav a.active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}

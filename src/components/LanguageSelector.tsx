@@ -1,4 +1,5 @@
-import { localeIds, localePath, type Locale, type SiteCopy } from '../content/locales'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { localeIds, type Locale, type SiteCopy } from '../content/locales'
 
 const languageNames: Record<Locale, string> = {
   en: 'English',
@@ -9,11 +10,20 @@ const languageNames: Record<Locale, string> = {
 }
 
 export function LanguageSelector({ locale, copy }: { locale: Locale; copy: SiteCopy }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { projectSlug } = useParams<{ projectSlug?: string }>()
+
   const handleChange = (nextLocale: string) => {
     const selectedLocale = localeIds.find((id) => id === nextLocale)
     if (!selectedLocale) return
-    const nextPath = localePath(selectedLocale, window.location.pathname)
-    window.location.assign(`${nextPath}${window.location.hash}`)
+
+    const projectPath = projectSlug ? `/project/${projectSlug}` : ''
+    const nextPath = selectedLocale === 'en'
+      ? projectPath || '/'
+      : `/${selectedLocale}${projectPath || ''}`
+
+    navigate(`${nextPath}${location.hash}`)
   }
 
   return (

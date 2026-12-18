@@ -1,19 +1,28 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { LanguageSelector } from './components/LanguageSelector'
 import { ProjectCard } from './components/ProjectCard'
 import { ProjectPage } from './components/ProjectPage'
-import { getLocaleFromPath, localeContent, type Locale } from './content/locales'
-import type { Project } from './content/project'
+import { NotFound } from './components/NotFound'
+import { localeIds, localeContent, type Locale } from './content/locales'
 import './App.css'
 
-function App() {
-  const [locale, setLocale] = useState<Locale>(() => getLocaleFromPath(window.location.pathname))
+type SectionHeaders = 'work' | 'services' | 'about' | 'contact'
+
+export function Portfolio() {
+  const params = useParams<{ locale?: string; projectSlug?: string }>()
+  const location = useLocation()
+
+  const locale = localeIds.includes(params.locale as Locale)
+    ? params.locale as Locale
+    : 'en'
+
+  const invalidLocale = params.locale && !localeIds.includes(params.locale as Locale)
   const { copy, projects, services: packages } = localeContent[locale]
-  const [activeProject, setActiveProject] = useState<Project | null>(() => {
-    const slug = window.location.hash.replace('#project/', '')
-    const initialLocale = getLocaleFromPath(window.location.pathname)
-    return localeContent[initialLocale].projects.find((project) => project.slug === slug) ?? null
-  })
+  const [activeSection, setActiveSection] = useState<SectionHeaders>('work')
+  const activeProject = params.projectSlug
+    ? projects.find((project) => project.slug === params.projectSlug) ?? null
+    : null
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -23,23 +32,41 @@ function App() {
   }, [copy, locale])
 
   useEffect(() => {
-    const syncRoute = () => {
-      const currentLocale = getLocaleFromPath(window.location.pathname)
-      const slug = window.location.hash.replace('#project/', '')
-      setLocale(currentLocale)
-      setActiveProject(localeContent[currentLocale].projects.find((project) => project.slug === slug) ?? null)
-      if (window.location.hash.startsWith('#project/')) {
-        window.scrollTo({ top: 0, behavior: 'instant' })
-      }
+    if (params.projectSlug) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      return
     }
 
-    window.addEventListener('hashchange', syncRoute)
-    window.addEventListener('popstate', syncRoute)
-    return () => {
-      window.removeEventListener('hashchange', syncRoute)
-      window.removeEventListener('popstate', syncRoute)
+    if (location.hash) {
+      const id = location.hash.slice(1)
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
     }
-  }, [])
+  }, [location.hash, params.projectSlug])
+
+  useEffect(() => {
+    if (activeProject) return
+
+    const sections = ['work', 'services', 'about', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null)
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+      if (visible) setActiveSection(visible.target.id as SectionHeaders)
+    }, { rootMargin: '-20% 0px -60% 0px', threshold: [0.1, 0.25, 0.5] })
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [activeProject])
+
+  if (invalidLocale) return <NotFound />
+
+  if (params.projectSlug && !activeProject) return <NotFound />
 
   if (activeProject) {
     // Render the ProjectPage component when a project is active
@@ -49,14 +76,29 @@ function App() {
   return (
     <div className="portfolio">
       <header className="nav" aria-label={copy.navLabel}>
-        <a className="brand" href={`/${locale === 'en' ? '' : `${locale}/`}`} aria-label={copy.homeLabel}>
+        <Link className="brand" to={locale === 'en' ? '/' : `/${locale}/`} aria-label={copy.homeLabel}>
           {copy.monogram.slice(0, 1)}<span>{copy.monogram.slice(1, 2)}</span>{copy.monogram.slice(2)}
-        </a>
+        </Link>
         <nav>
-          <a href="#work">{copy.navWork}</a>
-          <a href="#services">{copy.navServices}</a>
-          <a href="#about">{copy.navAbout}</a>
-          <a href="#contact">{copy.navContact}</a>
+          {(['work', 'services', 'about', 'contact'] as SectionHeaders[]).map((section) => {
+            const labels: Record<SectionHeaders, string> = {
+              work: copy.navWork,
+              services: copy.navServices,
+              about: copy.navAbout,
+              contact: copy.navContact,
+            }
+
+            return (
+              <a
+                key={section}
+                href={`#${section}`}
+                className={activeSection === section ? 'active' : undefined}
+                aria-current={activeSection === section ? 'location' : undefined}
+              >
+                {labels[section]}
+              </a>
+            )
+          })}
         </nav>
         <LanguageSelector locale={locale} copy={copy} />
       </header>
@@ -147,4 +189,4 @@ function App() {
   )
 }
 
-export default App
+export default Portfolio

@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom'
 import type { Project } from '../content/project'
-import { localePath, type Locale, type SiteCopy } from '../content/locales'
+import { type Locale, type SiteCopy } from '../content/locales'
 import { LanguageSelector } from './LanguageSelector'
 
 export function ProjectPage({ project, projects, copy, locale }: {
@@ -14,10 +15,10 @@ export function ProjectPage({ project, projects, copy, locale }: {
   return (
     <main className="project-page">
       <header className="project-page-nav">
-        <a className="brand" href={localePath(locale, '/')} aria-label={copy.homeLabel}>
+        <Link className="brand" to={locale === 'en' ? '/' : `/${locale}/`} aria-label={copy.homeLabel}>
           {copy.monogram.slice(0, 1)}<span>{copy.monogram.slice(1, 2)}</span>{copy.monogram.slice(2)}
-        </a>
-        <a className="back-link" href={`${localePath(locale, '/')}#work`}>{copy.backToWork}</a>
+        </Link>
+        <Link className="back-link" to={locale === 'en' ? '/#work' : `/${locale}/#work`}>{copy.backToWork}</Link>
         <LanguageSelector locale={locale} copy={copy} />
       </header>
 
@@ -171,10 +172,10 @@ export function ProjectPage({ project, projects, copy, locale }: {
       {nextProject && (
         <section className="next-project">
           <p className="eyebrow">{copy.nextProject}</p>
-          <a href={`${localePath(locale, window.location.pathname)}#project/${nextProject.slug}`}>
+          <Link to={locale === 'en' ? `/project/${nextProject.slug}` : `/${locale}/project/${nextProject.slug}`}>
             <span>{nextProject.title}</span>
             <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </section>
       )}
     </main>
